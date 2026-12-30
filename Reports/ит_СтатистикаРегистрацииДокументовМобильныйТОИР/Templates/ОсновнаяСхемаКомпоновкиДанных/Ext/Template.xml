@@ -1,0 +1,602 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetUnion">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Подразделение</dataPath>
+			<field>Подразделение</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Регистратор</dataPath>
+			<field>Регистратор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>ОбъектРемонта</dataPath>
+			<field>ОбъектРемонта</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Дата</dataPath>
+			<field>Дата</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Автор</dataPath>
+			<field>Автор</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтруктураИерархии</dataPath>
+			<field>СтруктураИерархии</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Структура иерархии</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<item xsi:type="DataSetQuery">
+			<name>НаборДанных1</name>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Подразделение</dataPath>
+				<field>Подразделение</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Регистратор</dataPath>
+				<field>Регистратор</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ОбъектРемонта</dataPath>
+				<field>ОбъектРемонта</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Дата</dataPath>
+				<field>Дата</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Дата</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Автор</dataPath>
+				<field>Автор</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>СтруктураИерархии</dataPath>
+				<field>СтруктураИерархии</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Структура иерархии</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<dataSource>ИсточникДанных1</dataSource>
+			<query>ВЫБРАТЬ
+	торо_ИерархияДляВводаНовыхОР.Значение КАК Значение
+ПОМЕСТИТЬ втИерархия
+ИЗ
+	Константа.торо_ИерархияДляВводаНовыхОР КАК торо_ИерархияДляВводаНовыхОР
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	торо_ВсеДокументыПоРемонтам.Регистратор КАК Регистратор,
+	торо_ВсеДокументыПоРемонтам.Подразделение КАК Подразделение,
+	торо_ВсеДокументыПоРемонтам.ДатаДокумента КАК Дата
+ПОМЕСТИТЬ втРегистраторИзМобильного
+ИЗ
+	РегистрСведений.торо_ВсеДокументыПоРемонтам КАК торо_ВсеДокументыПоРемонтам
+ГДЕ
+	торо_ВсеДокументыПоРемонтам.Регистратор.ИзМобильного
+	И торо_ВсеДокументыПоРемонтам.ДатаДокумента МЕЖДУ &amp;ДатаНачала И &amp;ДатаОкончания
+	И (торо_ВсеДокументыПоРемонтам.Регистратор ССЫЛКА Документ.торо_АктОВыполненииРегламентногоМероприятия
+			ИЛИ торо_ВсеДокументыПоРемонтам.Регистратор ССЫЛКА Документ.торо_АктОВыполненииЭтапаРабот
+			ИЛИ торо_ВсеДокументыПоРемонтам.Регистратор ССЫЛКА Документ.торо_ВнешнееОснованиеДляРабот
+			ИЛИ торо_ВсеДокументыПоРемонтам.Регистратор ССЫЛКА Документ.торо_ВыявленныеДефекты
+			ИЛИ торо_ВсеДокументыПоРемонтам.Регистратор ССЫЛКА Документ.торо_ЗаявкаНаРемонт
+			ИЛИ торо_ВсеДокументыПоРемонтам.Регистратор ССЫЛКА Документ.дс_Отказ)
+
+ИНДЕКСИРОВАТЬ ПО
+	Регистратор
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	втРег.Регистратор КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	втРег.Подразделение КАК Подразделение,
+	втРег.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втАктРегламентногоМероприятия
+ИЗ
+	втРегистраторИзМобильного КАК втРег
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииРегламентногоМероприятия.МероприятияОбъектов КАК ТЧ
+		ПО втРег.Регистратор = ТЧ.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	втРег.Регистратор КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	втРег.Подразделение КАК Подразделение,
+	втРег.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втАктЭтапаРабот
+ИЗ
+	втРегистраторИзМобильного КАК втРег
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_АктОВыполненииЭтапаРабот.РемонтыОборудования КАК ТЧ
+		ПО втРег.Регистратор = ТЧ.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	втРег.Регистратор КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	втРег.Подразделение КАК Подразделение,
+	втРег.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втВнешнееОснование
+ИЗ
+	втРегистраторИзМобильного КАК втРег
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_ВнешнееОснованиеДляРабот.ОбследованноеОборудование КАК ТЧ
+		ПО втРег.Регистратор = ТЧ.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	втРег.Регистратор КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	втРег.Подразделение КАК Подразделение,
+	втРег.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втВыявленныеДефекты
+ИЗ
+	втРегистраторИзМобильного КАК втРег
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_ВыявленныеДефекты.СписокДефектов КАК ТЧ
+		ПО втРег.Регистратор = ТЧ.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	втРег.Регистратор КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	втРег.Подразделение КАК Подразделение,
+	втРег.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втЗаявкаНаРемонт
+ИЗ
+	втРегистраторИзМобильного КАК втРег
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.торо_ЗаявкаНаРемонт.РемонтыОборудования КАК ТЧ
+		ПО втРег.Регистратор = ТЧ.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	втРег.Регистратор КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	втРег.Подразделение КАК Подразделение,
+	втРег.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втОтказ
+ИЗ
+	втРегистраторИзМобильного КАК втРег
+		ВНУТРЕННЕЕ СОЕДИНЕНИЕ Документ.дс_Отказ.СписокДефектов КАК ТЧ
+		ПО втРег.Регистратор = ТЧ.Ссылка
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втАктРегламентногоМероприятия.Регистратор КАК Регистратор,
+	втАктРегламентногоМероприятия.ОбъектРемонта КАК ОбъектРемонта,
+	втАктРегламентногоМероприятия.Подразделение КАК Подразделение,
+	втАктРегламентногоМероприятия.Дата КАК Дата,
+	втАктРегламентногоМероприятия.Автор КАК Автор
+ПОМЕСТИТЬ вт
+ИЗ
+	втАктРегламентногоМероприятия КАК втАктРегламентногоМероприятия
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втАктЭтапаРабот.Регистратор,
+	втАктЭтапаРабот.ОбъектРемонта,
+	втАктЭтапаРабот.Подразделение,
+	втАктЭтапаРабот.Дата,
+	втАктЭтапаРабот.Автор
+ИЗ
+	втАктЭтапаРабот КАК втАктЭтапаРабот
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втВнешнееОснование.Регистратор,
+	втВнешнееОснование.ОбъектРемонта,
+	втВнешнееОснование.Подразделение,
+	втВнешнееОснование.Дата,
+	втВнешнееОснование.Автор
+ИЗ
+	втВнешнееОснование КАК втВнешнееОснование
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втВыявленныеДефекты.Регистратор,
+	втВыявленныеДефекты.ОбъектРемонта,
+	втВыявленныеДефекты.Подразделение,
+	втВыявленныеДефекты.Дата,
+	втВыявленныеДефекты.Автор
+ИЗ
+	втВыявленныеДефекты КАК втВыявленныеДефекты
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втЗаявкаНаРемонт.Регистратор,
+	втЗаявкаНаРемонт.ОбъектРемонта,
+	втЗаявкаНаРемонт.Подразделение,
+	втЗаявкаНаРемонт.Дата,
+	втЗаявкаНаРемонт.Автор
+ИЗ
+	втЗаявкаНаРемонт КАК втЗаявкаНаРемонт
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втОтказ.Регистратор,
+	втОтказ.ОбъектРемонта,
+	втОтказ.Подразделение,
+	втОтказ.Дата,
+	втОтказ.Автор
+ИЗ
+	втОтказ КАК втОтказ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	вт.Регистратор КАК Регистратор,
+	вт.ОбъектРемонта КАК ОбъектРемонта,
+	вт.Подразделение КАК Подразделение,
+	вт.Дата КАК Дата,
+	вт.Автор КАК Автор,
+	втИерархия.Значение КАК СтруктураИерархии
+ИЗ
+	вт КАК вт,
+	втИерархия КАК втИерархия</query>
+		</item>
+		<item xsi:type="DataSetQuery">
+			<name>НаборДанных2</name>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Подразделение</dataPath>
+				<field>Подразделение</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Регистратор</dataPath>
+				<field>Регистратор</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Регистратор</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>ОбъектРемонта</dataPath>
+				<field>ОбъектРемонта</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Дата</dataPath>
+				<field>Дата</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>Автор</dataPath>
+				<field>Автор</field>
+			</field>
+			<field xsi:type="DataSetFieldField">
+				<dataPath>СтруктураИерархии</dataPath>
+				<field>СтруктураИерархии</field>
+				<title xsi:type="v8:LocalStringType">
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Структура иерархии</v8:content>
+					</v8:item>
+				</title>
+			</field>
+			<dataSource>ИсточникДанных1</dataSource>
+			<query>ВЫБРАТЬ
+	торо_ИерархияДляВводаНовыхОР.Значение КАК Значение
+ПОМЕСТИТЬ втИерархия
+ИЗ
+	Константа.торо_ИерархияДляВводаНовыхОР КАК торо_ИерархияДляВводаНовыхОР
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ТЧ.Ссылка КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	ТЧ.Ссылка.Подразделение КАК Подразделение,
+	ТЧ.Ссылка.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втСостоянияОбъектовРемонта
+ИЗ
+	Документ.торо_СостоянияОбъектовРемонта.ОбъектыРемонта КАК ТЧ
+ГДЕ
+	ТЧ.Ссылка.ИзМобильного
+	И ТЧ.Ссылка.Проведен
+	И ТЧ.Ссылка.Дата МЕЖДУ &amp;ДатаНачала И &amp;ДатаОкончания
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ТЧ.Ссылка КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	ТЧ.Ссылка.Подразделение КАК Подразделение,
+	ТЧ.Ссылка.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втУчетКонтролируемыхПоказателей
+ИЗ
+	Документ.торо_УчетКонтролируемыхПоказателей.Показатели КАК ТЧ
+ГДЕ
+	ТЧ.Ссылка.ИзМобильного
+	И ТЧ.Ссылка.Проведен
+	И ТЧ.Ссылка.Дата МЕЖДУ &amp;ДатаНачала И &amp;ДатаОкончания
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ТЧ.Ссылка КАК Регистратор,
+	ТЧ.Объект КАК ОбъектРемонта,
+	ТЧ.Ссылка.Подразделение КАК Подразделение,
+	ТЧ.Ссылка.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втУчетНаработкиОборудования
+ИЗ
+	Документ.торо_УчетНаработкиОборудования.НаработкаОбъектов КАК ТЧ
+ГДЕ
+	ТЧ.Ссылка.ИзМобильного
+	И ТЧ.Ссылка.Проведен
+	И ТЧ.Ссылка.Дата МЕЖДУ &amp;ДатаНачала И &amp;ДатаОкончания
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗЛИЧНЫЕ
+	ТЧ.Ссылка КАК Регистратор,
+	ТЧ.ОбъектРемонта КАК ОбъектРемонта,
+	ТЧ.Ссылка.Подразделение КАК Подразделение,
+	ТЧ.Ссылка.Дата КАК Дата,
+	ТЧ.Ссылка.Автор КАК Автор
+ПОМЕСТИТЬ втОтказ
+ИЗ
+	Документ.дс_Отказ.СписокДефектов КАК ТЧ
+ГДЕ
+	ТЧ.Ссылка.ИзМобильного
+	И ТЧ.Ссылка.Проведен
+	И ТЧ.Ссылка.Дата МЕЖДУ &amp;ДатаНачала И &amp;ДатаОкончания
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втСостоянияОбъектовРемонта.Регистратор КАК Регистратор,
+	втСостоянияОбъектовРемонта.ОбъектРемонта КАК ОбъектРемонта,
+	втСостоянияОбъектовРемонта.Подразделение КАК Подразделение,
+	втСостоянияОбъектовРемонта.Дата КАК Дата,
+	втСостоянияОбъектовРемонта.Автор КАК Автор
+ПОМЕСТИТЬ вт
+ИЗ
+	втСостоянияОбъектовРемонта КАК втСостоянияОбъектовРемонта
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втУчетКонтролируемыхПоказателей.Регистратор,
+	втУчетКонтролируемыхПоказателей.ОбъектРемонта,
+	втУчетКонтролируемыхПоказателей.Подразделение,
+	втУчетКонтролируемыхПоказателей.Дата,
+	втУчетКонтролируемыхПоказателей.Автор
+ИЗ
+	втУчетКонтролируемыхПоказателей КАК втУчетКонтролируемыхПоказателей
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втУчетНаработкиОборудования.Регистратор,
+	втУчетНаработкиОборудования.ОбъектРемонта,
+	втУчетНаработкиОборудования.Подразделение,
+	втУчетНаработкиОборудования.Дата,
+	втУчетНаработкиОборудования.Автор
+ИЗ
+	втУчетНаработкиОборудования КАК втУчетНаработкиОборудования
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втОтказ.Регистратор,
+	втОтказ.ОбъектРемонта,
+	втОтказ.Подразделение,
+	втОтказ.Дата,
+	втОтказ.Автор
+ИЗ
+	втОтказ КАК втОтказ
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	вт.Регистратор КАК Регистратор,
+	вт.ОбъектРемонта КАК ОбъектРемонта,
+	вт.Подразделение КАК Подразделение,
+	вт.Дата КАК Дата,
+	вт.Автор КАК Автор,
+	втИерархия.Значение КАК СтруктураИерархии
+ИЗ
+	вт КАК вт,
+	втИерархия КАК втИерархия</query>
+		</item>
+	</dataSet>
+	<calculatedField>
+		<dataPath>Организация</dataPath>
+		<expression>Регистратор.Организация</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ТиповойОР</dataPath>
+		<expression>ОбъектРемонта.ТиповойОР</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Типовой ОР</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>ОбъектРемонтаРодитель</dataPath>
+		<expression>торо_РаботаСИерархией20.ПолучитьТекущегоРодителяВИерархии(ОбъектРемонта, СтруктураИерархии, Неопределено, Истина)</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Объект ремонта (родитель)</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<parameter>
+		<name>ДатаНачала</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата начала</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаНачала</expression>
+	</parameter>
+	<parameter>
+		<name>ДатаОкончания</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата окончания</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>&amp;Период.ДатаОкончания</expression>
+	</parameter>
+	<parameter>
+		<name>Период</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Период</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>v8:StandardPeriod</v8:Type>
+		</valueType>
+		<value xsi:type="v8:StandardPeriod">
+			<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+			<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+			<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+		</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Статистика регистрации документов через мобильный ТОИР: Основной</v8:content>
+			</v8:item>
+		</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Организация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Дата</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Подразделение</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектРемонта</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ОбъектРемонтаРодитель</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ТиповойОР</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Регистратор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Автор</dcsset:field>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">Организация</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:right xsi:type="xs:string">00000000-0000-0000-0000-000000000000</dcsset:right>
+					<dcsset:userSettingID>4c5f3cb4-672b-4861-9b2f-d708d1c6c3d2</dcsset:userSettingID>
+				</dcsset:item>
+			</dcsset:filter>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Период</dcscor:parameter>
+					<dcscor:value xsi:type="v8:StandardPeriod">
+						<v8:variant xsi:type="v8:StandardPeriodVariant">ThisMonth</v8:variant>
+					</dcscor:value>
+					<dcsset:userSettingID>7c2c269e-8e53-4cf7-80d8-8ab22c4dd36e</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Заголовок</dcscor:parameter>
+					<dcscor:value xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статистика регистрации документов через мобильный ТОИР</v8:content>
+						</v8:item>
+					</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

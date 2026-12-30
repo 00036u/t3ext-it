@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Catalog uuid="8736b052-d4b8-4522-816c-4b6f3607fcb0">
+		<InternalInfo>
+			<xr:GeneratedType name="CatalogObject.торо_ОбъектыРемонта" category="Object">
+				<xr:TypeId>c3bc4713-f8f4-41b1-8dd1-a553c08762e0</xr:TypeId>
+				<xr:ValueId>334ad05c-7caa-437d-8d15-58fce45925fd</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogRef.торо_ОбъектыРемонта" category="Ref">
+				<xr:TypeId>a96dfba2-70c2-45c5-908b-72db4cd66b7a</xr:TypeId>
+				<xr:ValueId>acecb702-983e-45e2-a9d9-977a24277a27</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogSelection.торо_ОбъектыРемонта" category="Selection">
+				<xr:TypeId>d73980c6-55aa-4123-8d89-8deb7c35b88b</xr:TypeId>
+				<xr:ValueId>8205caca-20ad-4764-8c2f-c9f56d119bf8</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogList.торо_ОбъектыРемонта" category="List">
+				<xr:TypeId>2a22a7ed-8127-4351-91b1-da52c80aa28e</xr:TypeId>
+				<xr:ValueId>79df1ef8-06ba-40fe-9827-14e82099138c</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="CatalogManager.торо_ОбъектыРемонта" category="Manager">
+				<xr:TypeId>bac4d21b-2456-4717-83f0-756ae16cdd8c</xr:TypeId>
+				<xr:ValueId>adf29f12-26fe-40af-9cf6-72fc06a187e2</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<ObjectBelonging>Adopted</ObjectBelonging>
+			<Name>торо_ОбъектыРемонта</Name>
+			<Comment/>
+			<ExtendedConfigurationObject>bc7402bd-d283-40c7-9b61-dde80fafb3d8</ExtendedConfigurationObject>
+		</Properties>
+		<ChildObjects>
+			<Attribute uuid="b2344326-f1be-444e-bc39-38e853e6185f">
+				<InternalInfo/>
+				<Properties>
+					<ObjectBelonging>Adopted</ObjectBelonging>
+					<Name>ДатаВводаВЭксплуатацию</Name>
+					<Comment/>
+					<ExtendedConfigurationObject>ea3c21ff-2af7-4916-a866-e5b01c2fea11</ExtendedConfigurationObject>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Properties>
+			</Attribute>
+			<Attribute uuid="fba0f148-0154-459f-a1a2-c1f6bc1f3801">
+				<InternalInfo/>
+				<Properties>
+					<ObjectBelonging>Adopted</ObjectBelonging>
+					<Name>ДатаВыпуска</Name>
+					<Comment/>
+					<ExtendedConfigurationObject>b5ba0323-3b01-46d2-9bde-8c0207e1cb21</ExtendedConfigurationObject>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Properties>
+			</Attribute>
+			<Attribute uuid="f711f4ff-2455-457b-b7a9-c66e4018f145">
+				<Properties>
+					<Name>ит_КонтролироватьНаработкуНаУзлы</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контролировать наработку на узлы (ит)</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+					<PasswordMode>false</PasswordMode>
+					<Format/>
+					<EditFormat/>
+					<ToolTip/>
+					<MarkNegatives>false</MarkNegatives>
+					<Mask/>
+					<MultiLine>false</MultiLine>
+					<ExtendedEdit>false</ExtendedEdit>
+					<MinValue xsi:nil="true"/>
+					<MaxValue xsi:nil="true"/>
+					<FillFromFillingValue>false</FillFromFillingValue>
+					<FillValue xsi:nil="true"/>
+					<FillChecking>DontCheck</FillChecking>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<ChoiceParameterLinks/>
+					<ChoiceParameters/>
+					<QuickChoice>Auto</QuickChoice>
+					<CreateOnInput>Auto</CreateOnInput>
+					<ChoiceForm/>
+					<LinkByType/>
+					<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+					<Use>ForItem</Use>
+					<Indexing>DontIndex</Indexing>
+					<FullTextSearch>Use</FullTextSearch>
+					<DataHistory>Use</DataHistory>
+				</Properties>
+			</Attribute>
+		</ChildObjects>
+	</Catalog>
+</MetaDataObject>
